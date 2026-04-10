@@ -1,12 +1,13 @@
 const express = require('express');
 const db = require('./utils/db-connection');
 const app = express();
+require('./models/expenses');
 const port = 3000;
 
 app.use(express.json());
 
 const cors = require('cors');
-require('./models');
+
 const expenseRoutes = require('./routes/expenseRoutes');
 
 app.use(cors());

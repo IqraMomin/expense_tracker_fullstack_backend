@@ -48,6 +48,19 @@ const deleteExpense = async(req,res)=>{
 
 const updateExpense = async(req,res)=>{
     try{
+        const {id} = req.params;
+        const {amount,description,type,date} = req.body;
+        const expense = await Expenses.findByPk(id);
+        if(!expense){
+            res.status(404).send("Failed to delete the expense");
+            return;
+        }
+        expense.amount = amount;
+        expense.description = description;
+        expense.type = type;
+        expense.date = date;
+        await expense.save();
+        res.status(200).json(expense);
 
     }
     catch(err){
